@@ -1,0 +1,30 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Home - Little Lemon{% endblock %}
+
+{% block content %}
+<div class="home-content">
+    <h2>Welcome to Little Lemon</h2>
+    <p>Experience the finest Mediterranean cuisine in town. Our restaurant offers a delightful selection of fresh, authentic dishes prepared with love and care.</p>
+    
+    <div class="home-features">
+        <div class="feature">
+            <h3>Fresh Ingredients</h3>
+            <p>We use only the freshest, locally-sourced ingredients in all our dishes.</p>
+        </div>
+        <div class="feature">
+            <h3>Authentic Recipes</h3>
+            <p>Traditional Mediterranean recipes passed down through generations.</p>
+        </div>
+        <div class="feature">
+            <h3>Warm Atmosphere</h3>
+            <p>Enjoy your meal in our cozy, welcoming environment.</p>
+        </div>
+    </div>
+    
+    <div class="cta-buttons">
+        <a href="{% url 'restaurant:menu' %}" class="btn btn-primary">View Our Menu</a>
+        <a href="{% url 'restaurant:book' %}" class="btn btn-secondary">Make a Reservation</a>
+    </div>
+</div>
+{% endblock %}

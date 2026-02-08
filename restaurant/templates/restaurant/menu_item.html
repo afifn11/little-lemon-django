@@ -1,0 +1,36 @@
+{% extends 'restaurant/base.html' %}
+{% load static %}
+
+{% block title %}{{ item.name }} - Little Lemon{% endblock %}
+
+{% block content %}
+<div class="menu-item-detail">
+    <div class="breadcrumb">
+        <a href="{% url 'restaurant:home' %}">Home</a> / 
+        <a href="{% url 'restaurant:menu' %}">Menu</a> / 
+        {{ item.name }}
+    </div>
+    
+    <h2>Menu item</h2>
+    
+    <div class="item-content">
+        <div class="item-info">
+            <h3>{{ item.name }}</h3>
+            <p class="item-description">{{ item.description }}</p>
+            <p class="item-price">Price: ${{ item.price }}</p>
+        </div>
+        
+        <div class="item-image">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.name }}">
+            {% else %}
+                <img src="{% static 'restaurant/images/default-dish.jpg' %}" alt="{{ item.name }}">
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="back-link">
+        <a href="{% url 'restaurant:menu' %}" class="btn btn-secondary">← Back to Menu</a>
+    </div>
+</div>
+{% endblock %}

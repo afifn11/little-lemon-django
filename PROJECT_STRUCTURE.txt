@@ -1,0 +1,247 @@
+================================================================================
+LITTLE LEMON - PROJECT STRUCTURE DOCUMENTATION
+================================================================================
+
+littlelemon/                       # Root directory proyek
+│
+├── manage.py                      # Django management script
+├── setup.py                       # Setup wizard (optional)
+├── requirements.txt               # Python dependencies
+├── README.md                      # Dokumentasi lengkap
+├── QUICK_START.txt               # Panduan cepat
+├── SETUP_INSTRUCTIONS.txt        # Instruksi setup detail
+├── PEER_REVIEW_GUIDE.txt         # Panduan untuk reviewer
+├── .gitignore                    # Git ignore file
+├── db.sqlite3                    # Database (dibuat setelah migrate)
+│
+├── littlelemon/                  # Package konfigurasi Django
+│   ├── __init__.py               # Python package marker
+│   ├── settings.py               # Konfigurasi Django
+│   ├── urls.py                   # URL routing utama
+│   ├── wsgi.py                   # WSGI config untuk deployment
+│   └── asgi.py                   # ASGI config untuk async
+│
+├── restaurant/                   # Aplikasi restaurant
+│   ├── __init__.py               # Python package marker
+│   ├── models.py                 # Model MenuItem
+│   ├── views.py                  # View functions
+│   ├── urls.py                   # URL routing app
+│   ├── admin.py                  # Admin configuration
+│   ├── apps.py                   # App configuration
+│   ├── tests.py                  # Unit tests
+│   │
+│   ├── migrations/               # Database migrations
+│   │   ├── __init__.py
+│   │   └── 0001_initial.py       # Initial migration
+│   │
+│   ├── management/               # Custom management commands
+│   │   ├── __init__.py
+│   │   └── commands/
+│   │       ├── __init__.py
+│   │       └── populate_menu.py  # Command untuk populate data
+│   │
+│   ├── templates/                # HTML templates
+│   │   └── restaurant/
+│   │       ├── base.html         # Base template
+│   │       ├── home.html         # Homepage
+│   │       ├── about.html        # About page
+│   │       ├── menu.html         # Menu list page
+│   │       ├── menu_item.html    # Menu detail page
+│   │       └── book.html         # Booking page
+│   │
+│   └── static/                   # Static files (CSS, JS, images)
+│       └── restaurant/
+│           ├── css/
+│           │   └── style.css     # Main stylesheet
+│           └── images/
+│               ├── logo.png      # Restaurant logo
+│               ├── logo.svg      # Logo SVG version
+│               └── default-dish.svg  # Default menu image
+│
+└── media/                        # User uploaded files
+    └── menu_images/              # Menu item images
+        ├── greek_salad.svg
+        ├── bruschetta.svg
+        ├── lemon_dessert.svg
+        ├── pasta.svg
+        └── grilled_fish.svg
+
+================================================================================
+FILE DESCRIPTIONS
+================================================================================
+
+CONFIGURATION FILES:
+--------------------
+manage.py           - Django's command-line utility
+settings.py         - Django settings (database, apps, middleware, etc.)
+urls.py            - URL routing configuration
+wsgi.py/asgi.py    - Server gateway interface configs
+
+MODELS (models.py):
+-------------------
+MenuItem           - Model untuk menu items
+  ├── name         - CharField: Nama menu
+  ├── price        - DecimalField: Harga menu
+  ├── description  - TextField: Deskripsi lengkap
+  └── image        - ImageField: Gambar menu (optional)
+
+VIEWS (views.py):
+-----------------
+home()            - Homepage view
+about()           - About page view
+menu()            - Menu list view (dengan ordering abjad)
+menu_item()       - Menu item detail view
+book()            - Booking page view
+
+URL PATTERNS:
+-------------
+/                 → home view
+/about/           → about view
+/menu/            → menu view (daftar menu)
+/menu_item/<id>/  → menu_item view (detail menu)
+/book/            → book view
+/admin/           → Django admin panel
+
+TEMPLATES:
+----------
+base.html         - Template dasar dengan header, nav, footer
+home.html         - Homepage dengan welcome message
+about.html        - Info tentang restaurant
+menu.html         - Daftar menu items (cards)
+menu_item.html    - Detail menu item dengan breadcrumb
+book.html         - Form reservasi
+
+STATIC FILES:
+-------------
+style.css         - Styling untuk seluruh website
+  ├── Navigation  - Green bar dengan links
+  ├── Cards       - Menu item cards
+  ├── Footer      - Bottom section
+  └── Responsive  - Mobile-friendly styles
+
+================================================================================
+DATABASE SCHEMA
+================================================================================
+
+Table: restaurant_menuitem
+---------------------------
+id              INTEGER PRIMARY KEY AUTOINCREMENT
+name            VARCHAR(200) NOT NULL
+price           DECIMAL(6,2) NOT NULL
+description     TEXT NOT NULL
+image           VARCHAR(100) NULL
+
+Ordering: name ASC (alphabetical)
+
+================================================================================
+KEY FEATURES IMPLEMENTATION
+================================================================================
+
+1. ALPHABETICAL ORDERING:
+   - Model Meta: ordering = ['name']
+   - View: MenuItem.objects.all().order_by('name')
+
+2. MENU ITEM LINKS:
+   - Template: <a href="{% url 'restaurant:menu_item' item.pk %}">
+   - URL pattern: menu_item/<int:pk>/
+
+3. FOOTER:
+   - Included in base.html
+   - Visible on all pages via template inheritance
+
+4. PRICE DISPLAY:
+   - Stored as DecimalField(max_digits=6, decimal_places=2)
+   - Displayed as: ${{ item.price }}
+
+5. IMAGE HANDLING:
+   - ImageField with upload_to='menu_images/'
+   - Default placeholder if no image uploaded
+
+================================================================================
+HOW DATA FLOWS
+================================================================================
+
+1. USER VISITS /menu/
+   ↓
+2. Django routes to views.menu()
+   ↓
+3. View queries: MenuItem.objects.all().order_by('name')
+   ↓
+4. Data passed to template: menu.html
+   ↓
+5. Template renders menu items with links
+   ↓
+6. USER CLICKS menu item
+   ↓
+7. Django routes to views.menu_item(pk=X)
+   ↓
+8. View queries: MenuItem.objects.get(pk=X)
+   ↓
+9. Data passed to: menu_item.html
+   ↓
+10. Detail page displays with breadcrumb, back button
+
+================================================================================
+ADMIN PANEL USAGE
+================================================================================
+
+Access: http://127.0.0.1:8000/admin/
+
+Login dengan superuser yang dibuat via:
+  python manage.py createsuperuser
+
+Features:
+- Add new menu items
+- Edit existing items
+- Upload images
+- Delete items
+- Search by name/description
+- Filter by price
+
+Menu Item Form Fields:
+- Name *        (required)
+- Price *       (required)
+- Description * (required)
+- Image         (optional)
+
+================================================================================
+MANAGEMENT COMMANDS
+================================================================================
+
+python manage.py migrate
+  → Membuat/update database schema
+
+python manage.py makemigrations
+  → Membuat migration files dari model changes
+
+python manage.py createsuperuser
+  → Membuat admin user
+
+python manage.py populate_menu
+  → Menambahkan 12 sample menu items
+
+python manage.py runserver
+  → Menjalankan development server
+
+python manage.py test restaurant
+  → Menjalankan unit tests
+
+================================================================================
+TESTING
+================================================================================
+
+Run tests:
+  python manage.py test restaurant
+
+Test Coverage:
+- MenuItem model creation
+- View responses (status codes)
+- Template rendering
+- URL routing
+
+================================================================================
+
+Untuk informasi lebih lanjut, lihat README.md
+
+================================================================================
+

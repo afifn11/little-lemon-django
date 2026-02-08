@@ -1,0 +1,110 @@
+================================================================================
+Little Lemon Restaurant Project Documentation Index
+================================================================================
+
+Welcome to the Little Lemon Restaurant project!
+
+This project is a full-stack implementation of a restaurant website using Django.
+
+================================================================================
+DOCUMENTATION INDEX:
+================================================================================
+
+1. QUICK_START.txt
+   -> Quick start guide (4 steps)
+   -> Start here!
+
+2. SETUP_INSTRUCTIONS.txt
+   -> Setup instructions for peer reviewers
+   -> Step-by-step with screenshots
+
+3. PEER_REVIEW_GUIDE.txt
+   -> Peer review guideline
+   -> Checklist of criteria
+   -> Must-read for reviewers!
+
+4. README.md
+   -> Comprehensive documentation
+   -> Features, installation, troubleshooting
+   -> Sample data menu items
+
+5. PROJECT_STRUCTURE.txt
+   -> Project structure
+   -> File and directory descriptions
+   -> Data flow diagram
+
+6. requirements.txt
+   -> Python dependencies
+   -> Django>=4.2, Pillow>=10.0.0
+
+================================================================================
+QUICK START (COPY-PASTE READY):
+================================================================================
+
+pip install django pillow
+python manage.py migrate
+python manage.py populate_menu
+python manage.py runserver
+
+Open: http://127.0.0.1:8000/
+
+================================================================================
+FILE STRUCTURE:
+================================================================================
+
+littlelemon/
+    ├── Documentation Files
+    │   ├── QUICK_START.txt          <- Start here!
+    │   ├── PEER_REVIEW_GUIDE.txt    <- For reviewers
+    │   ├── SETUP_INSTRUCTIONS.txt
+    │   ├── PROJECT_STRUCTURE.txt
+    │   └── README.md
+    │
+    ├── Configuration
+    │   ├── manage.py
+    │   ├── setup.py
+    │   ├── requirements.txt
+    │   └── littlelemon/
+    │       ├── settings.py
+    │       └── urls.py
+    │
+    ├── Restaurant App
+    │   └── restaurant/
+    │       ├── models.py           <- MenuItem model
+    │       ├── views.py            <- 5 views
+    │       ├── urls.py             <- URL routing
+    │       ├── admin.py            <- Admin config
+    │       ├── templates/          <- 6 HTML files
+    │       └── static/             <- CSS + images
+    │
+    └── Database & Media
+        ├── db.sqlite3              <- Created after migrate
+        └── media/menu_images/      <- Menu images
+
+================================================================================
+PEER REVIEW CRITERIA (CHECKLIST):
+================================================================================
+
+1. Link menu di homepage? -> Check navigation bar
+2. Daftar menu items? -> Open /menu/
+3. Urutan abjad? -> Check menu list
+4. Harga ditampilkan? -> Each card has a price
+5. Item bisa diklik? -> Click one of the menu items
+6. Detail lengkap? -> Name, price, description, image
+7. Ada footer? -> Scroll to the bottom
+
+Detail lengkap ada di: PEER_REVIEW_GUIDE.txt
+
+================================================================================
+HALAMAN WEBSITE:
+================================================================================
+
+Homepage:       http://127.0.0.1:8000/
+About:          http://127.0.0.1:8000/about/
+Menu List:      http://127.0.0.1:8000/menu/
+Menu Detail:    http://127.0.0.1:8000/menu_item/1/
+Booking:        http://127.0.0.1:8000/book/
+Admin:          http://127.0.0.1:8000/admin/
+
+================================================================================
+

@@ -1,0 +1,42 @@
+================================================================================
+LITTLE LEMON RESTAURANT - QUICK START GUIDE
+================================================================================
+
+INSTALASI CEPAT (4 LANGKAH):
+
+1. pip install django pillow
+2. python manage.py migrate
+3. python manage.py populate_menu
+4. python manage.py runserver
+
+Kemudian buka: http://127.0.0.1:8000/
+
+================================================================================
+HALAMAN-HALAMAN WEBSITE:
+
+✓ Home:          http://127.0.0.1:8000/
+✓ About:         http://127.0.0.1:8000/about/
+✓ Menu:          http://127.0.0.1:8000/menu/
+✓ Menu Detail:   http://127.0.0.1:8000/menu_item/1/
+✓ Book:          http://127.0.0.1:8000/book/
+✓ Admin:         http://127.0.0.1:8000/admin/
+
+================================================================================
+UNTUK PEER REVIEWER:
+
+Lihat file: PEER_REVIEW_GUIDE.txt untuk checklist lengkap kriteria penilaian.
+
+================================================================================
+TROUBLESHOOTING:
+
+No module django? → pip install django pillow
+No table error?   → python manage.py migrate
+Empty menu?       → python manage.py populate_menu
+CSS not loading?  → Hard refresh (Ctrl+F5)
+
+================================================================================
+
+Dokumentasi lengkap ada di README.md
+
+Selamat mencoba! 🍋
+================================================================================

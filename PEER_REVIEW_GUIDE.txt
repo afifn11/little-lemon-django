@@ -1,0 +1,47 @@
+================================================================================
+PEER REVIEW GUIDELINE - LITTLE LEMON RESTAURANT PROJECT
+================================================================================
+
+REVIEWER CHECKLIST:
+
+Please check and give a score for each of the following criteria:
+
+[  ] 1. NAVIGATION MENU
+     Location: Home Page (http://127.0.0.1:8000/)
+     Check: Is there a link to the menu in the navigation bar?
+     Expected result: The menu page opens when the link is clicked
+
+[  ] 2. MENU LIST
+     Location: http://127.0.0.1:8000/menu/
+     Check: Does the page display a list of menu items?
+     Expected result: Several menu items are displayed in cards
+
+[  ] 3. ALPHABETICAL ORDER
+     Location: http://127.0.0.1:8000/menu/
+     Check: Are the menu items in alphabetical order?
+     Expected result: Menu items are in alphabetical order (A-Z)
+
+[  ] 4. PRICE DISPLAY
+     Location: http://127.0.0.1:8000/menu/
+     Check: Is the price displayed for each menu item?
+     Expected result: Each card has a label with the price (e.g. $12.00)
+
+[  ] 5. CLICKABLE MENU ITEMS
+     Location: http://127.0.0.1:8000/menu/
+     Action: Click on one of the menu items
+     Expected result: The page redirects to the detail page for the selected item
+
+[  ] 6. MENU ITEM DETAIL PAGE
+     Location: http://127.0.0.1:8000/menu_item/1/ (or any other number)
+     Check: Does the page display all the information for the selected item?
+     Expected result:
+     - Name
+     - Price (e.g. $12.00)
+     - Description
+     - Image (or placeholder if none)
+
+[  ] 7. FOOTER
+     Location: Scroll down to the bottom of any page
+     Check: Is there a footer with the logo and copyright information?
+     Expected result: Footer with logo and "Copyright Little Lemon"
+

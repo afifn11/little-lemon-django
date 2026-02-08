@@ -1,0 +1,121 @@
+================================================================================
+LITTLE LEMON RESTAURANT - SETUP INSTRUCTIONS FOR PEER REVIEWERS
+================================================================================
+
+Thank you for taking the time to review this project!
+
+SETUP STEPS:
+================================================================================
+
+1. EXTRACT THE FILE
+   - Extract the file littlelemon.zip that you downloaded
+   - You will see a folder named "littlelemon"
+
+2. INSTALL DEPENDENCIES
+   Open a terminal/command prompt and run:
+   
+   pip install django pillow
+   
+   Or use the requirements.txt file:
+   
+   pip install -r requirements.txt
+
+3. CHANGE TO THE PROJECT DIRECTORY
+   
+   cd littlelemon
+
+4. RUN DATABASE MIGRATION
+   
+   python manage.py migrate
+
+5. (OPTIONAL) CREATE A SUPERUSER FOR THE ADMIN PANEL
+   If you want to add a menu item manually:
+   
+   python manage.py createsuperuser
+   
+   Follow the instructions to create a username and password.
+
+6. (OPTIONAL) POPULATE SAMPLE DATA
+   To automatically add 12 sample menu items:
+   
+   python manage.py populate_menu
+
+7. RUN THE SERVER
+   
+   python manage.py runserver
+
+8. OPEN A BROWSER
+   Visit the following URLs:
+   
+   - Homepage: http://127.0.0.1:8000/
+   - Menu: http://127.0.0.1:8000/menu/
+   - Menu Item Detail: http://127.0.0.1:8000/menu_item/1/
+   - About: http://127.0.0.1:8000/about/
+   - Book: http://127.0.0.1:8000/book/
+   - Admin Panel: http://127.0.0.1:8000/admin/
+
+================================================================================
+REVIEW CRITERIA - CHECKLIST:
+================================================================================
+
+Please check the following:
+
+ 1. Does the homepage have a link to the menu in the navigation bar?
+     - Click on the link in the navigation bar
+
+ 2. Does the menu page display a list of menu items?
+     - Visit http://127.0.0.1:8000/menu/
+
+ 3. Are the menu items in alphabetical order?
+     - Check the order of the menu items on the menu page
+
+ 4. Is the price displayed for each menu item?
+     - Check each card on the menu page
+
+ 5. Can you click on a menu item to navigate to its detail page?
+     - Click on one of the menu items on the menu page
+
+ 6. Does the menu item detail page display all the information for the menu item?
+     - Check the detail page for one of the menu items
+
+ 7. Is there a footer section on every page?
+     - Scroll to the bottom of any page
+
+================================================================================
+ADDING A NEW MENU ITEM (OPTIONAL):
+================================================================================
+
+If you want to add a new menu item manually:
+
+1. Open http://127.0.0.1:8000/admin/
+2. Login with the superuser you created
+3. Click on "Menu Items"
+4. Click on "Add Menu Item" (green button on the right)
+5. Fill in the form:
+   - Name: Name of the item (e.g. "Pizza Margherita")
+   - Price: Price in decimal (e.g. 13.50)
+   - Description: Brief description of the item
+   - Image: Upload an image (optional)
+6. Click "Save"
+7. Go back to http://127.0.0.1:8000/menu/ to see the new item
+
+================================================================================
+TROUBLESHOOTING:
+================================================================================
+
+Problem: "No module named django"
+Solution: Install Django with: pip install django
+
+Problem: "No such table: restaurant_menuitem"
+Solution: Run: python manage.py migrate
+
+Problem: Menu is empty
+Solution: Run: python manage.py populate_menu
+        Or add menu items manually through the admin panel
+
+Problem: CSS not loading
+Solution: Refresh the browser with Ctrl+F5 (hard refresh)
+
+Problem: Port 8000 is already in use
+Solution: Use a different port: python manage.py runserver 8080
+

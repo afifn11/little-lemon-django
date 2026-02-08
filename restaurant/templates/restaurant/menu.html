@@ -1,0 +1,27 @@
+{% extends 'restaurant/base.html' %}
+
+{% block title %}Menu - Little Lemon{% endblock %}
+
+{% block content %}
+<div class="menu-content">
+    <h2>Our Menu</h2>
+    
+    {% if menu_items %}
+        <div class="menu-list">
+            {% for item in menu_items %}
+                <div class="menu-item-card">
+                    <a href="{% url 'restaurant:menu_item' item.pk %}" class="menu-item-link">
+                        <div class="menu-item-info">
+                            <h3>{{ item.name }}</h3>
+                            <p class="price">${{ item.price }}</p>
+                            <p class="description">{{ item.description|truncatewords:20 }}</p>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="no-items">No menu items available at the moment. Please check back later.</p>
+    {% endif %}
+</div>
+{% endblock %}

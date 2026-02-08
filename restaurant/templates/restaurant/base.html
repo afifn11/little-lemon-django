@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Little Lemon{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'restaurant/css/style.css' %}">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="{% static 'restaurant/images/logo.png' %}" alt="Little Lemon Logo">
+                <h1>LITTLE LEMON</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="{% url 'restaurant:home' %}">Home</a></li>
+                <li><a href="{% url 'restaurant:about' %}">About</a></li>
+                <li><a href="{% url 'restaurant:menu' %}">Menu</a></li>
+                <li><a href="{% url 'restaurant:book' %}">Book</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            {% block content %}
+            {% endblock %}
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="{% static 'restaurant/images/logo.png' %}" alt="Little Lemon">
+                </div>
+                <div class="footer-text">
+                    <p>Copyright Little Lemon</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
